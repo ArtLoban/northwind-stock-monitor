@@ -331,6 +331,10 @@ main {
 }
 
 @media (max-width: 767px) {
+  :root {
+    --font-size-sm: 0.875rem;
+  }
+
   #products-table,
   #products-table tbody {
     display: block;
