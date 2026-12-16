@@ -3,13 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Монітор складських залишків</title>
+    <title data-i18n="app.title">Монітор складських залишків</title>
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/styles.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <header></header>
-    <main></main>
+    <header>
+      <h1 data-i18n="app.title"></h1>
+      <div id="lang-slot"></div>
+    </header>
+    <main>
+      <div class="toolbar">
+        <div class="toolbar__field">
+          <label for="category-filter" data-i18n="toolbar.category"></label>
+          <select id="category-filter"></select>
+        </div>
+        <div class="toolbar__field">
+          <label for="search-input" data-i18n="toolbar.search"></label>
+          <input type="search" id="search-input" data-i18n-placeholder="toolbar.searchPlaceholder" />
+        </div>
+        <div class="toolbar__field">
+          <label for="sort-select" data-i18n="toolbar.sort"></label>
+          <select id="sort-select">
+            <option value="" data-i18n="sort.default"></option>
+            <option value="price-asc" data-i18n="sort.price-asc"></option>
+            <option value="price-desc" data-i18n="sort.price-desc"></option>
+            <option value="stock-asc" data-i18n="sort.stock-asc"></option>
+            <option value="stock-desc" data-i18n="sort.stock-desc"></option>
+          </select>
+        </div>
+      </div>
+      <dl id="totals">
+        <div>
+          <dt data-i18n="totals.count"></dt>
+          <dd id="total-count"></dd>
+        </div>
+        <div>
+          <dt data-i18n="totals.reorder"></dt>
+          <dd id="total-reorder"></dd>
+        </div>
+        <div>
+          <dt data-i18n="totals.stockValue"></dt>
+          <dd id="total-stock-value"></dd>
+        </div>
+      </dl>
+      <div id="status" role="status" aria-live="polite"></div>
+      <table id="products-table">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="table.name"></th>
+            <th scope="col" data-i18n="table.category"></th>
+            <th scope="col" data-i18n="table.supplier"></th>
+            <th scope="col" data-i18n="table.price"></th>
+            <th scope="col" data-i18n="table.stock"></th>
+            <th scope="col" data-i18n="table.status"></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </main>
   </body>
 </html>
