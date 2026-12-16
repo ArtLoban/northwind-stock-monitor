@@ -378,3 +378,14 @@ main {
     background: var(--color-negative-bg);
   }
 }
+
+@media (max-width: 374px) {
+  .shell-bar {
+    flex-wrap: wrap;
+  }
+
+  #lang-slot {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
