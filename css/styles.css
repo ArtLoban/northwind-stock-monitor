@@ -42,6 +42,52 @@ main {
   font-weight: 700;
 }
 
+#lang-slot {
+  display: flex;
+}
+
+#lang-slot button {
+  min-width: 2.75rem;
+  height: 2rem;
+  padding: 0 var(--space-sm);
+  border: 1px solid var(--color-muted);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#lang-slot button:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+#lang-slot button:last-child {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+#lang-slot button + button {
+  margin-left: -1px;
+}
+
+#lang-slot button:hover {
+  background: var(--color-neutral-bg);
+}
+
+#lang-slot button[aria-pressed='true'] {
+  position: relative;
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-surface);
+}
+
+#lang-slot button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;

@@ -1,5 +1,6 @@
-import { formatNumber, getLanguage, t } from '../i18n/i18n.js';
+import { SUPPORTED_LANGUAGES, formatNumber, getLanguage, t } from '../i18n/i18n.js';
 
+const langSlot = document.getElementById('lang-slot');
 const categoryFilter = document.getElementById('category-filter');
 const totals = document.getElementById('totals');
 const totalCount = document.getElementById('total-count');
@@ -18,6 +19,16 @@ export function renderStaticTexts() {
 
   for (const element of document.querySelectorAll('[data-i18n-placeholder]')) {
     element.placeholder = t(element.dataset.i18nPlaceholder);
+  }
+}
+
+export function renderLanguageSwitch(current) {
+  if (!langSlot.hasChildNodes()) {
+    langSlot.append(...SUPPORTED_LANGUAGES.map(createLanguageButton));
+  }
+
+  for (const button of langSlot.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === current));
   }
 }
 
@@ -67,6 +78,15 @@ function setStatus(message, state) {
 function setContentHidden(hidden) {
   totals.hidden = hidden;
   tableWrapper.hidden = hidden;
+}
+
+function createLanguageButton(lang) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.lang = lang;
+  button.textContent = lang.toUpperCase();
+
+  return button;
 }
 
 function createOption(value, label, selected) {

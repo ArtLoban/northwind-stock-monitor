@@ -1,10 +1,11 @@
 import { fetchAllProducts } from './api/northwind.js';
 import { applyView, computeTotals, getCategories } from './core/catalog.js';
 import { parseParams, serializeParams, validateCategory } from './core/state.js';
-import { t } from './i18n/i18n.js';
+import { getLanguage, setLanguage, t } from './i18n/i18n.js';
 import {
   clearStatus,
   renderCategoryOptions,
+  renderLanguageSwitch,
   renderStaticTexts,
   renderTable,
   renderTotals,
@@ -15,12 +16,14 @@ import {
 
 const SEARCH_DEBOUNCE_MS = 200;
 
+const langSlot = document.getElementById('lang-slot');
 const categoryFilter = document.getElementById('category-filter');
 const searchInput = document.getElementById('search-input');
 const sortSelect = document.getElementById('sort-select');
 
 let params = parseParams(location.search);
 let products = null;
+let loadFailed = false;
 
 function syncUrl() {
   const query = serializeParams(params);
@@ -46,6 +49,20 @@ function update() {
   renderTotals(computeTotals(visible));
 }
 
+function renderPage() {
+  renderStaticTexts();
+  renderLanguageSwitch(getLanguage());
+
+  if (loadFailed) {
+    showError(t('message.loadError'));
+  } else if (!products) {
+    showLoading();
+  } else {
+    renderCategoryOptions(getCategories(products), params.category);
+    update();
+  }
+}
+
 function setParam(name, value) {
   params[name] = value;
   update();
@@ -63,6 +80,15 @@ function debounce(callback, delay) {
 function bindControls() {
   const setSearch = debounce((value) => setParam('search', value), SEARCH_DEBOUNCE_MS);
 
+  langSlot.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+
+    if (!button) return;
+
+    setLanguage(button.dataset.lang);
+    renderPage();
+  });
+
   categoryFilter.addEventListener('change', (event) => {
     setParam('category', event.target.value);
   });
@@ -77,25 +103,20 @@ function bindControls() {
 }
 
 async function init() {
-  renderStaticTexts();
-  showLoading();
+  renderPage();
   searchInput.value = params.search;
   sortSelect.value = params.sort;
   bindControls();
 
   try {
     products = await fetchAllProducts();
+    params = validateCategory(params, getCategories(products));
   } catch (error) {
     console.error(error);
-    showError(t('message.loadError'));
-    return;
+    loadFailed = true;
   }
 
-  const categories = getCategories(products);
-
-  params = validateCategory(params, categories);
-  renderCategoryOptions(categories, params.category);
-  update();
+  renderPage();
 }
 
 init();

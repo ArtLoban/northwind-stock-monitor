@@ -1,6 +1,7 @@
 export const SUPPORTED_LANGUAGES = ['uk', 'en'];
 
 const DEFAULT_LANGUAGE = 'uk';
+const LANGUAGE_STORAGE_KEY = 'lang';
 
 const LOCALES = {
   uk: 'uk-UA',
@@ -78,10 +79,31 @@ const DICTIONARIES = {
   },
 };
 
-let currentLanguage = DEFAULT_LANGUAGE;
+let currentLanguage = normalizeLanguage(readStoredLanguage());
+
+function normalizeLanguage(lang) {
+  return SUPPORTED_LANGUAGES.includes(lang) ? lang : DEFAULT_LANGUAGE;
+}
+
+function readStoredLanguage() {
+  try {
+    return localStorage.getItem(LANGUAGE_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function storeLanguage(lang) {
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch {
+    return;
+  }
+}
 
 export function setLanguage(lang) {
-  currentLanguage = SUPPORTED_LANGUAGES.includes(lang) ? lang : DEFAULT_LANGUAGE;
+  currentLanguage = normalizeLanguage(lang);
+  storeLanguage(currentLanguage);
 }
 
 export function getLanguage() {
