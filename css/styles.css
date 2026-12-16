@@ -236,13 +236,20 @@ main {
 }
 
 @media (min-width: 768px) {
-  #table-wrapper {
-    max-height: max(20rem, calc(100dvh - 18rem));
-    overflow-x: auto;
-    overflow-y: auto;
+  .table-card {
+    overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background: var(--color-surface);
+  }
+
+  .table-card:has(> [hidden]) {
+    display: none;
+  }
+
+  #table-wrapper {
+    max-height: max(20rem, calc(100dvh - 18rem));
+    overflow: auto;
   }
 
   #products-table th,
