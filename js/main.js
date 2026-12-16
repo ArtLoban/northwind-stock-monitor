@@ -1,5 +1,6 @@
 import { fetchAllProducts } from './api/northwind.js';
 import { applyView, computeTotals, getCategories } from './core/catalog.js';
+import { parseParams, serializeParams, validateCategory } from './core/state.js';
 import { t } from './i18n/i18n.js';
 import {
   clearStatus,
@@ -14,15 +15,24 @@ import {
 
 const SEARCH_DEBOUNCE_MS = 200;
 
-const params = {
- category: '',
- search: '',
- sort: ''
- };
+const categoryFilter = document.getElementById('category-filter');
+const searchInput = document.getElementById('search-input');
+const sortSelect = document.getElementById('sort-select');
+
+let params = parseParams(location.search);
 let products = null;
+
+function syncUrl() {
+  const query = serializeParams(params);
+  const search = query ? `?${query}` : '';
+
+  history.replaceState(null, '', `${location.pathname}${search}${location.hash}`);
+}
 
 function update() {
   if (!products) return;
+
+  syncUrl();
 
   const visible = applyView(products, params);
 
@@ -53,15 +63,15 @@ function debounce(callback, delay) {
 function bindControls() {
   const setSearch = debounce((value) => setParam('search', value), SEARCH_DEBOUNCE_MS);
 
-  document.getElementById('category-filter').addEventListener('change', (event) => {
+  categoryFilter.addEventListener('change', (event) => {
     setParam('category', event.target.value);
   });
 
-  document.getElementById('search-input').addEventListener('input', (event) => {
+  searchInput.addEventListener('input', (event) => {
     setSearch(event.target.value);
   });
 
-  document.getElementById('sort-select').addEventListener('change', (event) => {
+  sortSelect.addEventListener('change', (event) => {
     setParam('sort', event.target.value);
   });
 }
@@ -69,6 +79,8 @@ function bindControls() {
 async function init() {
   renderStaticTexts();
   showLoading();
+  searchInput.value = params.search;
+  sortSelect.value = params.sort;
   bindControls();
 
   try {
@@ -79,7 +91,10 @@ async function init() {
     return;
   }
 
-  renderCategoryOptions(getCategories(products), params.category);
+  const categories = getCategories(products);
+
+  params = validateCategory(params, categories);
+  renderCategoryOptions(categories, params.category);
   update();
 }
 
