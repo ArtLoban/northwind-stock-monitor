@@ -25,7 +25,7 @@ const DICTIONARIES = {
     'sort.stock-desc': 'Залишок: від більшого до меншого',
 
     'totals.count': 'Кількість товарів',
-    'totals.reorder': 'Потребують замовлення',
+    'totals.reorder': 'Потребують дозамовлення',
     'totals.stockValue': 'Вартість залишків',
 
     'table.name': 'Назва',
@@ -35,7 +35,7 @@ const DICTIONARIES = {
     'table.stock': 'Залишок',
     'table.status': 'Статус',
 
-    'status.reorder': 'Потребує замовлення',
+    'status.reorder': 'Потребує дозамовлення',
     'status.ok': 'Достатньо',
     'status.discontinued': 'Знято з продажу',
 
