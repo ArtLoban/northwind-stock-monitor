@@ -1,6 +1,12 @@
 import { fetchAllProducts } from './api/northwind.js';
 import { applyView, computeTotals, getCategories } from './core/catalog.js';
-import { parseParams, serializeParams, validateCategory } from './core/state.js';
+import {
+  DEFAULT_PARAMS,
+  isDefaultParams,
+  parseParams,
+  serializeParams,
+  validateCategory,
+} from './core/state.js';
 import { getLanguage, setLanguage, t } from './i18n/i18n.js';
 import {
   clearStatus,
@@ -20,6 +26,7 @@ const langSlot = document.getElementById('lang-slot');
 const categoryFilter = document.getElementById('category-filter');
 const searchInput = document.getElementById('search-input');
 const sortSelect = document.getElementById('sort-select');
+const clearFiltersButton = document.getElementById('clear-filters');
 
 let params = parseParams(location.search);
 let products = null;
@@ -36,6 +43,7 @@ function update() {
   if (!products) return;
 
   syncUrl();
+  clearFiltersButton.disabled = isDefaultParams(params);
 
   const visible = applyView(products, params);
 
@@ -68,6 +76,18 @@ function setParam(name, value) {
   update();
 }
 
+function syncControls() {
+  categoryFilter.value = params.category;
+  searchInput.value = params.search;
+  sortSelect.value = params.sort;
+}
+
+function clearFilters() {
+  params = { ...DEFAULT_PARAMS };
+  syncControls();
+  update();
+}
+
 function debounce(callback, delay) {
   let timeoutId;
 
@@ -78,7 +98,7 @@ function debounce(callback, delay) {
 }
 
 function bindControls() {
-  const setSearch = debounce((value) => setParam('search', value), SEARCH_DEBOUNCE_MS);
+  const applySearch = debounce(() => setParam('search', searchInput.value), SEARCH_DEBOUNCE_MS);
 
   langSlot.addEventListener('click', (event) => {
     const button = event.target.closest('button');
@@ -93,19 +113,18 @@ function bindControls() {
     setParam('category', event.target.value);
   });
 
-  searchInput.addEventListener('input', (event) => {
-    setSearch(event.target.value);
-  });
+  searchInput.addEventListener('input', applySearch);
 
   sortSelect.addEventListener('change', (event) => {
     setParam('sort', event.target.value);
   });
+
+  clearFiltersButton.addEventListener('click', clearFilters);
 }
 
 async function init() {
   renderPage();
-  searchInput.value = params.search;
-  sortSelect.value = params.sort;
+  syncControls();
   bindControls();
 
   try {

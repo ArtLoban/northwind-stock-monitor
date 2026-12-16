@@ -25,6 +25,12 @@ export function serializeParams(params) {
   return query.toString();
 }
 
+export function isDefaultParams(params) {
+  return Object.entries(DEFAULT_PARAMS).every(
+    ([name, defaultValue]) => params[name] === defaultValue,
+  );
+}
+
 export function validateCategory(params, categories) {
   return categories.includes(params.category)
     ? params

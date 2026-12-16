@@ -17,6 +17,7 @@ const DICTIONARIES = {
     'toolbar.search': 'Пошук',
     'toolbar.searchPlaceholder': 'Назва товару',
     'toolbar.sort': 'Сортування',
+    'toolbar.clearFilters': 'Скинути фільтри',
 
     'sort.default': 'За замовчуванням',
     'sort.price-asc': 'Ціна: від низької до високої',
@@ -51,6 +52,7 @@ const DICTIONARIES = {
     'toolbar.search': 'Search',
     'toolbar.searchPlaceholder': 'Product name',
     'toolbar.sort': 'Sort by',
+    'toolbar.clearFilters': 'Clear filters',
 
     'sort.default': 'Default',
     'sort.price-asc': 'Price: low to high',
