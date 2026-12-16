@@ -26,17 +26,21 @@ main {
 .shell-bar {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-md);
+  gap: var(--space-sm);
   min-height: 3rem;
   padding: var(--space-sm) var(--space-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-shell);
 }
 
+.shell-bar img {
+  flex: none;
+}
+
 .shell-bar h1 {
+  flex: 1;
+  min-width: 0;
   margin: 0;
   font-size: var(--font-size-lg);
   font-weight: 700;
