@@ -9,7 +9,7 @@
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
-    <header>
+    <header class="shell-bar">
       <h1 data-i18n="app.title"></h1>
       <div id="lang-slot"></div>
     </header>
@@ -49,19 +49,21 @@
         </div>
       </dl>
       <div id="status" role="status" aria-live="polite"></div>
-      <table id="products-table">
-        <thead>
-          <tr>
-            <th scope="col" data-i18n="table.name"></th>
-            <th scope="col" data-i18n="table.category"></th>
-            <th scope="col" data-i18n="table.supplier"></th>
-            <th scope="col" data-i18n="table.price"></th>
-            <th scope="col" data-i18n="table.stock"></th>
-            <th scope="col" data-i18n="table.status"></th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <div id="table-wrapper">
+        <table id="products-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="table.name"></th>
+              <th scope="col" data-i18n="table.category"></th>
+              <th scope="col" data-i18n="table.supplier"></th>
+              <th scope="col" class="cell--number" data-i18n="table.price"></th>
+              <th scope="col" class="cell--number" data-i18n="table.stock"></th>
+              <th scope="col" data-i18n="table.status"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </main>
   </body>
 </html>

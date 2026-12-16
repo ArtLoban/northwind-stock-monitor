@@ -6,8 +6,8 @@ const totalCount = document.getElementById('total-count');
 const totalReorder = document.getElementById('total-reorder');
 const totalStockValue = document.getElementById('total-stock-value');
 const status = document.getElementById('status');
-const productsTable = document.getElementById('products-table');
-const productsBody = productsTable.querySelector('tbody');
+const tableWrapper = document.getElementById('table-wrapper');
+const productsBody = document.querySelector('#products-table tbody');
 
 export function renderStaticTexts() {
   document.documentElement.lang = getLanguage();
@@ -39,32 +39,34 @@ export function renderTotals({ count, reorderCount, stockValue }) {
 }
 
 export function showLoading() {
-  setStatus(t('message.loading'));
+  setStatus(t('message.loading'), 'loading');
   setContentHidden(true);
 }
 
 export function showError(message) {
-  setStatus(message);
+  setStatus(message, 'error');
   setContentHidden(true);
 }
 
 export function showEmpty() {
-  setStatus(t('message.noResults'));
+  setStatus(t('message.noResults'), 'empty');
   setContentHidden(false);
 }
 
 export function clearStatus() {
-  setStatus('');
+  status.textContent = '';
+  delete status.dataset.state;
   setContentHidden(false);
 }
 
-function setStatus(message) {
+function setStatus(message, state) {
   status.textContent = message;
+  status.dataset.state = state;
 }
 
 function setContentHidden(hidden) {
   totals.hidden = hidden;
-  productsTable.hidden = hidden;
+  tableWrapper.hidden = hidden;
 }
 
 function createOption(value, label, selected) {
@@ -82,27 +84,43 @@ function createRow(product) {
   row.classList.toggle('row--reorder', product.needsReorder());
   
   row.append(
-    createCell(product.name),
-    createCell(product.categoryName),
-    createCell(product.supplierName),
-    createCell(formatNumber(product.unitPrice, 2)),
-    createCell(formatNumber(product.unitsInStock, 0)),
-    createCell(t(getStatusKey(product))),
+    createCell('table.name', product.name),
+    createCell('table.category', product.categoryName),
+    createCell('table.supplier', product.supplierName),
+    createCell('table.price', formatNumber(product.unitPrice, 2), 'cell--number'),
+    createCell('table.stock', formatNumber(product.unitsInStock, 0), 'cell--number'),
+    createStatusCell(product),
   );
   
   return row;
 }
 
-function createCell(text) {
+function createCell(labelKey, content, className = '') {
   const cell = document.createElement('td');
-  cell.textContent = text;
-  
+  cell.className = className;
+  cell.setAttribute('data-label', t(labelKey));
+  cell.append(content);
+
   return cell;
 }
 
-function getStatusKey(product) {
-  if (product.discontinued) return 'status.discontinued';
-  if (product.needsReorder()) return 'status.reorder';
-  
-  return 'status.ok';
+function createStatusCell(product) {
+  const { labelKey, className } = getStatus(product);
+  const badge = document.createElement('span');
+  badge.className = 'badge';
+  badge.textContent = t(labelKey);
+
+  return createCell('table.status', badge, className);
+}
+
+function getStatus(product) {
+  if (product.discontinued) {
+    return { labelKey: 'status.discontinued', className: 'status--neutral' };
+  }
+
+  if (product.needsReorder()) {
+    return { labelKey: 'status.reorder', className: 'status--negative' };
+  }
+
+  return { labelKey: 'status.ok', className: 'status--positive' };
 }
